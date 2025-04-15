@@ -42,8 +42,7 @@ UnorderedArrayList::~UnorderedArrayList(){
 }
 
 //list node functions
-// ListNode(string new_data, ListNode * new_next)
-//     : data(new_data), next(new_next) { }
+
 void ListNode::print(ostream & out, ListNode * L){
     ListNode* main_node = L;
     for(;main_node != nullptr;main_node = main_node->next;){
@@ -120,11 +119,39 @@ UnorderedLinkedList::~UnorderedLinkedList(){
     erase();
 }
 
-// ostream & operator << (ostream & out, UnorderedList & L);
+ostream & operator << (ostream & out, UnorderedList & L){
+    L.print(out);
+    return out;
+}
 
-// void error(string word, string msg);
-// void insert_all_words(int k, string file_name, UnorderedList & L);
+void error(string word, string msg){
+    cout<<"Error - "<<msg<<word<<endl;
+}
+void insert_all_words(int k, string file_name, UnorderedList & L){
+    Timer t;
+    double eTime;
+    ifstream in(file_name);
+    int limit = K *NWORDS /10;
+    t.start();
+    for (string word; (in>>word)&&limit>0; --limit){
+        L.insert(word);
+    }
+    t.elapsedUserTime(eTime);
+    in.close();
+    cout<<"\t\tI = " <<eTime<<endl;
+}
 // void find_all_words(int k, string file_name, UnorderedList & L);
 // void remove_all_words(int k, string file_name, UnorderedList & L);
-// void measure_UnorderedList_methods(string file_name, UnorderedList & L);
+void measure_UnorderedList_methods(string file_name, UnorderedList & L){
+    cout<<L.name<<endl;
+    for(int K=1;K<=10;++K){
+        cout<<"\tK = "<<K<<endl;
+        insert_all_words(K, file_name,L);
+        find_all_words(K,file_name,L);
+        remove_all_words(K,file_name,L);
+        if(!L.is_empty()){
+            error(L.name, "is not empty");
+        }
+    }
+}
 // void measure_lists(string input_file);
