@@ -1,20 +1,5 @@
 using namespace std;
 
-//Undorder list functions
-// UnorderedList(const string & new_name)
-//     : name(new_name) { }
-// virtual void insert(const string & word) = 0;
-// virtual bool find(const string & word) = 0;
-// virtual void remove(const string & word) = 0;
-// virtual bool is_empty() = 0;
-// virtual bool is_full() = 0;
-// virtual void erase() = 0;
-// virtual void print(ostream & out) = 0;
-// UnorderedList(const UnorderedList & L) = delete;
-// UnorderedList& operator =(const UnorderedList & L) = delete;
-// virtual ~UnorderedList() { }
-
-
 //Unrodered arraylist functions
 int UnorderedArrayList::find_index(const string & word){
     for(int i=0; i<size;++i){
@@ -109,19 +94,28 @@ void ListNode::remove(const string & word, ListNode * & L){
 }
 
 //unordered linked list
-//UnorderedLinkedList();
+UnorderedLinkedList::UnorderedLinkedList(): UnorderedList("Linked List"), head(nullptr){}
+
 void UnorderedLinkedList::insert(const string & word){
     head = new ListNode*(word, head); 
-    ++size;
 }
-// bool find(const string & word);
+bool UnorderedLinkedList::find(const string & word){
+    return (ListNode::find(word, head) != nullptr);
+}
 // void remove(const string & word);
 bool UnorderedLinkedList::is_empty(){
     return head == nullptr;
 }
-// bool is_full();
-// void erase();
-// void print(ostream & out);
+bool UnorderedLinkedList::is_full(){
+    return false;
+}
+void UnorderedLinkedList::erase(){
+    ListNode::delete_list(head);
+    head = nullptr;
+}
+void UnorderedLinkedList::print(ostream & out){
+    ListNode::print(out,head);
+}
 // ~UnorderedLinkedList();
 
 // ostream & operator << (ostream & out, UnorderedList & L);
