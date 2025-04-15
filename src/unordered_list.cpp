@@ -116,7 +116,9 @@ void UnorderedLinkedList::erase(){
 void UnorderedLinkedList::print(ostream & out){
     ListNode::print(out,head);
 }
-// ~UnorderedLinkedList();
+UnorderedLinkedList::~UnorderedLinkedList(){
+    erase();
+}
 
 // ostream & operator << (ostream & out, UnorderedList & L);
 
