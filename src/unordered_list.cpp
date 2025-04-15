@@ -151,9 +151,21 @@ void find_all_words(int k, string file_name, UnorderedList & L){
     }
     t.elapsedUserTime(eTime);
     in.close();
-    cout<<"\t\tI = " <<eTime<<endl;
+    cout<<"\t\tF = " <<eTime<<endl;
 }
-// void remove_all_words(int k, string file_name, UnorderedList & L);
+void remove_all_words(int k, string file_name, UnorderedList & L){
+    Timer t;
+    double eTime;
+    ifstream in(file_name);
+    int limit = k *NWORDS /10;
+    t.start();
+    for (string word; (in>>word)&&limit>0; --limit){
+        L.remove(word);
+    }
+    t.elapsedUserTime(eTime);
+    in.close();
+    cout<<"\t\tR = " <<eTime<<endl;
+}
 void measure_UnorderedList_methods(string file_name, UnorderedList & L){
     cout<<L.name<<endl;
     for(int K=1;K<=10;++K){
@@ -166,4 +178,10 @@ void measure_UnorderedList_methods(string file_name, UnorderedList & L){
         }
     }
 }
-// void measure_lists(string input_file);
+void measure_lists(string input_file){
+    UnorderedArrayList lists(NWORDS);
+    UnorderedLinkedList linked;
+    measure_UnorderedList_methods(input_file,lists);
+    measure_UnorderedList_methods(input_file,linked);
+
+}
