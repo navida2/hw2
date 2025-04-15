@@ -16,7 +16,14 @@ using namespace std;
 
 
 //Unrodered arraylist functions
-// int find_index(const string & word);
+int UnorderedArrayList::find_index(const string & word){
+    for(int i=0; i<size;++i){
+        if (buf[i] == word){
+            return i;
+        }
+    }
+    return -1;
+}
 // UnorderedArrayList(int max_len);
 // void insert(const string & word);
 // bool find(const string & word);
