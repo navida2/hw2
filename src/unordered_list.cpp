@@ -74,8 +74,39 @@ ListNode * ListNode::find(const string & word, ListNode * L){
     }
     return nullptr;
 }
-// static void delete_list(ListNode * L);
-// static void remove(const string & word, ListNode * & L);
+void ListNode::delete_list(ListNode * L){
+    ListNode* main_node = L;
+    for(;main_node != nullptr;){
+        ListNode *tmp_node = main_node;
+        main_node = main_node->next;
+        delete tmp_node;
+    }
+}
+void remove(const string & word, ListNode * & L){
+    if (L==nullptr){//check nullptr arg
+        return;
+    }
+    ListNode* main_node = L;
+    ListNode* previous = L;
+    if(main_node->data ==word){
+        ListNode* prev_head = main_node;
+        L = main_node->next;
+        delete prev_head;
+        return;
+    } //check head wants to be removed
+    ListNode* nxt = L->next;
+    for(;main_node != nullptr;){//check element other than head removed
+       if (word == main_node->data){
+        ListNode* new_next = nxt;
+        delete main_node;
+        previous->next = new_next; 
+        return;
+       }
+        previous= main_node;
+        main_node = main_node->next;
+        nxt = main_node->next;
+    }
+}
 
 //unordered linked list
 //UnorderedLinkedList();
