@@ -24,7 +24,9 @@ int UnorderedArrayList::find_index(const string & word){
     }
     return -1;
 }
-// UnorderedArrayList(int max_len);
+UnorderedArrayList::UnorderedArrayList(int max_len):UnorderedList("List"), size(0), capacity(max_len){
+    buf = new string[capacity];
+}
 void UnorderedArrayList::insert(const string & word){
     buf[size++] = word; 
 }
@@ -33,7 +35,7 @@ bool UnorderedArrayList::find(const string & word){
 }
 void UnorderedArrayList::remove(const string & word){
     int index = find_index(word);
-    buff[index] = buff[size-1];
+    buf[index] = buf[size-1];
     --size;
 }
 bool UnorderedArrayList::is_empty(){
@@ -51,14 +53,27 @@ void print(ostream & out){
     }
 }
 UnorderedArrayList::~UnorderedArrayList(){
-    delete[] buff;
+    delete[] buf;
 }
 
 //list node functions
 // ListNode(string new_data, ListNode * new_next)
 //     : data(new_data), next(new_next) { }
-// static void print(ostream & out, ListNode * L);
-// static ListNode * find(const string & word, ListNode * L);
+void ListNode::print(ostream & out, ListNode * L){
+    ListNode* main_node = L;
+    for(;main_node != nullptr;main_node = main_node->next;){
+        out<<main_node->data<<endl;
+    }
+}
+ListNode * ListNode::find(const string & word, ListNode * L){
+    ListNode* main_node = L;
+    for(;main_node != nullptr;main_node = main_node->next;){
+        if (main_node->data == word){
+            return main_node;
+        }
+    }
+    return nullptr;
+}
 // static void delete_list(ListNode * L);
 // static void remove(const string & word, ListNode * & L);
 
