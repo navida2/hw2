@@ -25,12 +25,20 @@ int UnorderedArrayList::find_index(const string & word){
     return -1;
 }
 // UnorderedArrayList(int max_len);
-void insert(const string & word){
+void UnorderedArrayList::insert(const string & word){
     buf[size++] = word; 
 }
-// bool find(const string & word);
-// void remove(const string & word);
-// bool is_empty();
+bool UnorderedArrayList::find(const string & word){
+    return (find_index(word) >= 0);
+}
+void UnorderedArrayList::remove(const string & word){
+    int index = find_index(word);
+    buff[index] = buff[size-1];
+    --size;
+}
+bool UnorderedArrayList::is_empty(){
+    return (size == 0)
+}
 // bool is_full();
 // void erase();
 // void print(ostream & out);
