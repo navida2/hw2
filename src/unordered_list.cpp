@@ -82,7 +82,7 @@ void ListNode::delete_list(ListNode * L){
         delete tmp_node;
     }
 }
-void remove(const string & word, ListNode * & L){
+void ListNode::remove(const string & word, ListNode * & L){
     if (L==nullptr){//check nullptr arg
         return;
     }
@@ -110,10 +110,15 @@ void remove(const string & word, ListNode * & L){
 
 //unordered linked list
 //UnorderedLinkedList();
-// void insert(const string & word);
+void UnorderedLinkedList::insert(const string & word){
+    head = new ListNode*(word, head); 
+    ++size;
+}
 // bool find(const string & word);
 // void remove(const string & word);
-// bool is_empty();
+bool UnorderedLinkedList::is_empty(){
+    return head == nullptr;
+}
 // bool is_full();
 // void erase();
 // void print(ostream & out);
