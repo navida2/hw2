@@ -45,8 +45,14 @@ bool UnorderedArrayList::is_full(){
 void UnorderedArrayList::erase(){
     size = 0;
 }
-// void print(ostream & out);
-// ~UnorderedArrayList();
+void print(ostream & out){
+    for (int i=0; i<size;++i){
+        out<<buf[i]<<endl;
+    }
+}
+UnorderedArrayList::~UnorderedArrayList(){
+    delete[] buff;
+}
 
 //list node functions
 // ListNode(string new_data, ListNode * new_next)
