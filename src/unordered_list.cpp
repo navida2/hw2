@@ -37,10 +37,14 @@ void UnorderedArrayList::remove(const string & word){
     --size;
 }
 bool UnorderedArrayList::is_empty(){
-    return (size == 0)
+    return (size == 0);
 }
-// bool is_full();
-// void erase();
+bool UnorderedArrayList::is_full(){
+    return (size>=capacity);
+}
+void UnorderedArrayList::erase(){
+    size = 0;
+}
 // void print(ostream & out);
 // ~UnorderedArrayList();
 
