@@ -1,5 +1,8 @@
 using namespace std;
-
+#include "unordered_list.h"
+#include <iostream>
+#include "Timer.h"
+#include <fstream>
 //Unrodered arraylist functions
 int UnorderedArrayList::find_index(const string & word){
     for(int i=0; i<size;++i){
@@ -9,7 +12,7 @@ int UnorderedArrayList::find_index(const string & word){
     }
     return -1;
 }
-UnorderedArrayList::UnorderedArrayList(int max_len):UnorderedList("List"), size(0), capacity(max_len){
+UnorderedArrayList::UnorderedArrayList(int max_len):UnorderedList("List"), capacity(max_len),size(0){
     buf = new string[capacity];
 }
 void UnorderedArrayList::insert(const string & word){
@@ -32,7 +35,7 @@ bool UnorderedArrayList::is_full(){
 void UnorderedArrayList::erase(){
     size = 0;
 }
-void print(ostream & out){
+void UnorderedArrayList::print(ostream & out){
     for (int i=0; i<size;++i){
         out<<buf[i]<<endl;
     }
@@ -45,13 +48,13 @@ UnorderedArrayList::~UnorderedArrayList(){
 
 void ListNode::print(ostream & out, ListNode * L){
     ListNode* main_node = L;
-    for(;main_node != nullptr;main_node = main_node->next;){
+    for(;main_node != nullptr;main_node = main_node->next){
         out<<main_node->data<<endl;
     }
 }
 ListNode * ListNode::find(const string & word, ListNode * L){
     ListNode* main_node = L;
-    for(;main_node != nullptr;main_node = main_node->next;){
+    for(;main_node != nullptr;main_node = main_node->next){
         if (main_node->data == word){
             return main_node;
         }
@@ -96,10 +99,13 @@ void ListNode::remove(const string & word, ListNode * & L){
 UnorderedLinkedList::UnorderedLinkedList(): UnorderedList("Linked List"), head(nullptr){}
 
 void UnorderedLinkedList::insert(const string & word){
-    head = new ListNode*(word, head); 
+    head = new ListNode(word, head); 
 }
 bool UnorderedLinkedList::find(const string & word){
     return (ListNode::find(word, head) != nullptr);
+}
+void UnorderedLinkedList::remove(const string & word){
+    ListNode::remove(word,head);
 }
 // void remove(const string & word);
 bool UnorderedLinkedList::is_empty(){
