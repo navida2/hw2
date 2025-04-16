@@ -26,6 +26,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # WARNING: DO NOT INCLUDE MAIN! We will add the main.cpp
 # file in the executable command.
 set(SRC_FILES_EXCEPT_MAIN
+    src/unordered_list.cpp
 )
 
 # Set up a project with a name and C++ as the language:
@@ -51,6 +52,7 @@ if (GTest_FOUND)
     set(GTEST_FILES
         gtest/gtestmain.cpp
         gtest/hw_gtests.cpp
+        src/unordered_list.cpp
     )
 
     include_directories(${GTEST_INCLUDE_DIRS})

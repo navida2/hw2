@@ -1,0 +1,4 @@
+/home/atashbar/ICS46/HW2/build/CMakeFiles/hw.dir
+/home/atashbar/ICS46/HW2/build/CMakeFiles/hw_gtests.dir
+/home/atashbar/ICS46/HW2/build/CMakeFiles/edit_cache.dir
+/home/atashbar/ICS46/HW2/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,1 @@
+/usr/bin/g++ -Wall -Wextra -Wpedantic -Wfatal-errors -ggdb -fsanitize=address,undefined,leak -fsanitize-recover=all -g -fsanitize=address,undefined,leak -fsanitize-recover=all CMakeFiles/hw_gtests.dir/src/unordered_list.cpp.o CMakeFiles/hw_gtests.dir/gtest/gtestmain.cpp.o CMakeFiles/hw_gtests.dir/gtest/hw_gtests.cpp.o -o hw_gtests  /usr/lib/x86_64-linux-gnu/libgtest.a 

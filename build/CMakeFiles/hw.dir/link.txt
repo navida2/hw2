@@ -1,0 +1,1 @@
+/usr/bin/g++ -Wall -Wextra -Wpedantic -Wfatal-errors -ggdb -fsanitize=address,undefined,leak -fsanitize-recover=all -g -fsanitize=address,undefined,leak -fsanitize-recover=all CMakeFiles/hw.dir/src/unordered_list.cpp.o CMakeFiles/hw.dir/src/main.cpp.o -o hw 

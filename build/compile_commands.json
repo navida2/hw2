@@ -1,0 +1,27 @@
+[
+{
+  "directory": "/home/atashbar/ICS46/HW2/build",
+  "command": "/usr/bin/g++   -Wall -Wextra -Wpedantic -Wfatal-errors -ggdb -fsanitize=address,undefined,leak -fsanitize-recover=all -g -std=c++20 -o CMakeFiles/hw.dir/src/unordered_list.cpp.o -c /home/atashbar/ICS46/HW2/src/unordered_list.cpp",
+  "file": "/home/atashbar/ICS46/HW2/src/unordered_list.cpp"
+},
+{
+  "directory": "/home/atashbar/ICS46/HW2/build",
+  "command": "/usr/bin/g++   -Wall -Wextra -Wpedantic -Wfatal-errors -ggdb -fsanitize=address,undefined,leak -fsanitize-recover=all -g -std=c++20 -o CMakeFiles/hw.dir/src/main.cpp.o -c /home/atashbar/ICS46/HW2/src/main.cpp",
+  "file": "/home/atashbar/ICS46/HW2/src/main.cpp"
+},
+{
+  "directory": "/home/atashbar/ICS46/HW2/build",
+  "command": "/usr/bin/g++  -I/home/atashbar/ICS46/HW2/src -Wall -Wextra -Wpedantic -Wfatal-errors -ggdb -fsanitize=address,undefined,leak -fsanitize-recover=all -g -DGTEST_HAS_PTHREAD=1 -std=c++20 -o CMakeFiles/hw_gtests.dir/src/unordered_list.cpp.o -c /home/atashbar/ICS46/HW2/src/unordered_list.cpp",
+  "file": "/home/atashbar/ICS46/HW2/src/unordered_list.cpp"
+},
+{
+  "directory": "/home/atashbar/ICS46/HW2/build",
+  "command": "/usr/bin/g++  -I/home/atashbar/ICS46/HW2/src -Wall -Wextra -Wpedantic -Wfatal-errors -ggdb -fsanitize=address,undefined,leak -fsanitize-recover=all -g -DGTEST_HAS_PTHREAD=1 -std=c++20 -o CMakeFiles/hw_gtests.dir/gtest/gtestmain.cpp.o -c /home/atashbar/ICS46/HW2/gtest/gtestmain.cpp",
+  "file": "/home/atashbar/ICS46/HW2/gtest/gtestmain.cpp"
+},
+{
+  "directory": "/home/atashbar/ICS46/HW2/build",
+  "command": "/usr/bin/g++  -I/home/atashbar/ICS46/HW2/src -Wall -Wextra -Wpedantic -Wfatal-errors -ggdb -fsanitize=address,undefined,leak -fsanitize-recover=all -g -DGTEST_HAS_PTHREAD=1 -std=c++20 -o CMakeFiles/hw_gtests.dir/gtest/hw_gtests.cpp.o -c /home/atashbar/ICS46/HW2/gtest/hw_gtests.cpp",
+  "file": "/home/atashbar/ICS46/HW2/gtest/hw_gtests.cpp"
+}
+]
