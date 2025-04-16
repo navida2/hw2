@@ -62,13 +62,58 @@ TEST(UALFULL, ListIsNotFull){
   EXPECT_FALSE(lists.is_full());
 }
 //erase
-
+TEST(UALERASE, ERASELIST){
+  UnorderedArrayList  lists(10);
+  lists.insert("Drake");
+  lists.erase();
+  EXPECT_TRUE(lists.is_empty());
+}
 //FOR ULL
+TEST(ULLINSERT, InsertElement){
+  UnorderedLinkedList list1;
+  list1.insert("Drake");
+  EXPECT_TRUE(list1.find("Drake"));
+}
 //insert
 //find
+TEST(ULLFIND, FindElementExists){
+  UnorderedLinkedList list1;
+  list1.insert("Drake");
+  EXPECT_TRUE(list1.find("Drake"));
+}
+TEST(ULLFIND, FindElementNoExists){
+  UnorderedLinkedList list1;
+  EXPECT_FALSE(list1.find("Drake"));
+}
 //remove
+TEST(ULLREMOVE, RemoveElement){
+  UnorderedLinkedList list1;
+  list1.insert("Drake");
+  list1.remove("Drake");
+  EXPECT_TRUE(list1.is_empty());
+}
 //empty
+TEST(ULLEMPTY, ListIsEmpty){
+  UnorderedLinkedList list1;
+  EXPECT_TRUE(list1.is_empty());
+}
+TEST(ULLEMPTY, ListIsNotEmpty){
+  UnorderedLinkedList list1;
+  list1.insert("Drake");
+  EXPECT_FALSE(list1.is_empty());
+}
 //full
+TEST(ULLFull, ListIsNotFull){
+  UnorderedLinkedList list1;
+  list1.insert("Drake");
+  list1.is_full();
+}
 //erase
+TEST(ULLErase, ListIsNotFull){
+  UnorderedLinkedList list1;
+  list1.insert("Drake");
+  list1.erase();
+  EXPECT_TRUE(list1.is_empty());
+}
 
 } // anonymous namespace
