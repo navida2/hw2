@@ -12,7 +12,7 @@ int UnorderedArrayList::find_index(const string & word){
     }
     return -1;
 }
-UnorderedArrayList::UnorderedArrayList(int max_len):UnorderedList("List"), capacity(max_len),size(0){
+UnorderedArrayList::UnorderedArrayList(int max_len):UnorderedList("Unordered Array List"), capacity(max_len),size(0){
     buf = new string[capacity];
 }
 void UnorderedArrayList::insert(const string & word){
@@ -34,6 +34,7 @@ bool UnorderedArrayList::is_full(){
 }
 void UnorderedArrayList::erase(){
     size = 0;
+    //do not delete buf?
 }
 void UnorderedArrayList::print(ostream & out){
     for (int i=0; i<size;++i){
@@ -187,7 +188,7 @@ void measure_UnorderedList_methods(string file_name, UnorderedList & L){
     }
 }
 void measure_lists(string input_file){
-    UnorderedArrayList lists(NWORDS);
+    UnorderedArrayList  lists(NWORDS);
     UnorderedLinkedList linked;
     measure_UnorderedList_methods(input_file,lists);
     measure_UnorderedList_methods(input_file,linked);
