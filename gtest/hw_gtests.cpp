@@ -30,10 +30,37 @@ TEST(UALFIND, ElementDoesExist){
   EXPECT_TRUE(lists.find("Drake"));
 }
 //Insert
-
+TEST(UALINSERT, InsertElement){
+  UnorderedArrayList  lists(10);
+  lists.insert("Drake");
+  EXPECT_TRUE(lists.find("Drake"));
+}
 //Remove
+TEST(UALREMOVE, RemoveElement){
+  UnorderedArrayList  lists(10);
+  lists.insert("Drake");
+  lists.remove("Drake");
+  EXPECT_FALSE(lists.find("Drake"));
+}
 //Isempty
+TEST(UALEMPTY, ConfirmEmptyList){
+  UnorderedArrayList  lists(10);
+  EXPECT_TRUE(lists.is_empty());
+}
+TEST(UALEMPTY, ConfirmNotEmptyList){
+  UnorderedArrayList  lists(10);
+  lists.insert("Drake");
+  EXPECT_FALSE(lists.is_empty());
+}
 //is_full
+TEST(UALFULL, ListIsFull){
+  UnorderedArrayList  lists(0);
+  EXPECT_TRUE(lists.is_full());
+}
+TEST(UALFULL, ListIsNotFull){
+  UnorderedArrayList  lists(1);
+  EXPECT_FALSE(lists.is_full());
+}
 //erase
 
 //FOR ULL
