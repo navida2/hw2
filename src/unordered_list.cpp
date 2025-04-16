@@ -76,6 +76,7 @@ void ListNode::remove(const string & word, ListNode * & L){
     ListNode* main_node = L;
     ListNode* previous = L;
     if(main_node->data ==word){
+        ListNode * main_node = L;
         ListNode* prev_head = main_node;
         L = main_node->next;
         delete prev_head;
@@ -83,17 +84,18 @@ void ListNode::remove(const string & word, ListNode * & L){
     } //check head wants to be removed
     ListNode* nxt = L->next;
     for(;main_node != nullptr;){//check element other than head removed
-       if (word == main_node->data){
-        ListNode* new_next = nxt;
-        delete main_node;
-        previous->next = new_next; 
-        return;
+        if (word == main_node->data){
+            ListNode* new_next = nxt;
+            delete main_node;
+            previous->next = new_next; 
+            return;
        }
         previous= main_node;
         main_node = main_node->next;
         nxt = main_node->next;
     }
 }
+
 
 //unordered linked list
 UnorderedLinkedList::UnorderedLinkedList(): UnorderedList("Linked List"), head(nullptr){}
